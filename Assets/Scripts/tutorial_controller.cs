@@ -28,6 +28,8 @@ public class tutorial_controller : MonoBehaviour
     private bool shownGroundPound = false;
     private bool shownShield = false;
 
+    public FireballLauncher tutorialFireballLauncher;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -99,6 +101,7 @@ public class tutorial_controller : MonoBehaviour
         else if(type == TutorialType.Shield)
         {
             bool fireballBlocked = false;
+            tutorialFireballLauncher.fireRate = 2.0f;
             Action onBlocked = () => fireballBlocked = true;
             Fireball.OnFireballBlocked += onBlocked;
             yield return new WaitUntil(() => fireballBlocked);
