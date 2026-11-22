@@ -14,10 +14,21 @@ public class follow_player : MonoBehaviour
     private Camera camera;
     private float zoomVelocity;
 
+    public float defautltZoom = 8f;
+    public float bossZoom = 10f;
+    public float tutorialZoom = 4f;
+    public float zoomSmoothSpeed = 0.125f;
+
+    private float targetZoom;
+
+    public Vector3 tutorial_offset;
+    private bool isTutorialActive = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         camera = GetComponent<Camera>();
+        targetZoom = defautltZoom;
     }
 
     void Awake()
@@ -29,19 +40,21 @@ public class follow_player : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
-        if (player != null && boss != null)
+        if (player != null)
         {
-            Vector3 target_pos;
+            Vector3 target_pos = transform.position;
 
-            if (follow_boss)
+            if (follow_boss && boss != null)
             {
-                camera.orthographicSize = Mathf.SmoothDamp(camera.orthographicSize, 10, ref zoomVelocity, smoothSpeed / 2);
+                targetZoom = bossZoom;
+                camera.orthographicSize = Mathf.SmoothDamp(camera.orthographicSize, targetZoom, ref zoomVelocity, zoomSmoothSpeed);
                 target_pos = new Vector3(boss.position.x + boss_offset.x, boss.position.y + boss_offset.y, -10);
             }
             else
             {
-                camera.orthographicSize = Mathf.SmoothDamp(camera.orthographicSize, 8, ref zoomVelocity, smoothSpeed / 2);
-                target_pos = new Vector3(player.position.x + player_offset.x, player.position.y + player_offset.y, -10);
+                Vector3 offset = isTutorialActive ? tutorial_offset : player_offset;
+                camera.orthographicSize = Mathf.SmoothDamp(camera.orthographicSize, targetZoom, ref zoomVelocity, zoomSmoothSpeed);
+                target_pos = new Vector3(player.position.x + offset.x, player.position.y + offset.y, -10);
             }
 
             Vector3 smoothedPosition = Vector3.Lerp(transform.position, target_pos, smoothSpeed);
@@ -49,4 +62,23 @@ public class follow_player : MonoBehaviour
             transform.position = smoothedPosition;
         }
     }
+
+    public void ZoomOntoPlayer()
+    {
+        follow_boss = false;
+        targetZoom = tutorialZoom;
+        camera.orthographicSize = Mathf.SmoothDamp(camera.orthographicSize, targetZoom, ref zoomVelocity, zoomSmoothSpeed);
+        isTutorialActive = true;
+    }
+
+    public void ResetPlayerZoom()
+    {
+        follow_boss = false;
+        targetZoom = defautltZoom;
+        camera.orthographicSize = Mathf.SmoothDamp(camera.orthographicSize, targetZoom, ref zoomVelocity, zoomSmoothSpeed);
+        isTutorialActive = false;
+    }
+
 }
+
+

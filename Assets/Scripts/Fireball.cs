@@ -13,6 +13,8 @@ public class Fireball : MonoBehaviour
     public AudioClip deflect_clip;
 
     public float fireballLifetime = 5f;
+
+    public static event Action OnFireballBlocked;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,6 +34,7 @@ public class Fireball : MonoBehaviour
     {
         if (other.collider.CompareTag("forcefield"))
         {
+            OnFireballBlocked?.Invoke();
             Debug.Log("Deflected");
             audio_source.PlayOneShot(deflect_clip);
             Vector2 newDir = -transform.right;

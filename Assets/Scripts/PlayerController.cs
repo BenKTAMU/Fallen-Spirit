@@ -35,6 +35,8 @@ public class PlayerController : MonoBehaviour
     public AudioSource shield_audio_source;
     private BoxCollider2D playerCollider;
 
+    public AudioSource walking_audio_source;
+
     [SerializeField] private float jumpForce = 4f;
     [SerializeField] private float fallMultiplier = 2.5f;
     [SerializeField] private float lowJumpMultiplier = 2f;
@@ -60,6 +62,8 @@ public class PlayerController : MonoBehaviour
     private float wallCheckDistance = 0.2f;
 
     public float shieldDuaration = 0.5f;
+
+    public bool canMoveHorizontally = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -88,7 +92,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float horizontalInput = Input.GetAxisRaw("Horizontal");
+        float horizontalInput = canMoveHorizontally ? Input.GetAxisRaw("Horizontal") : 0f;
         if (!isGrounded && isTouchingWall(horizontalInput))
         {
             horizontalInput = 0f;
@@ -101,21 +105,24 @@ public class PlayerController : MonoBehaviour
         {
             if (Math.Abs(horizontalInput) > 0.1f)
             {
-                if (!audio_source.isPlaying)
+                if (!walking_audio_source.isPlaying)
                 {
-                    audio_source.PlayOneShot(walking_audio);
+                    walking_audio_source.Play();
                 }
             }
             else
             {
-                audio_source.Stop();
+                if(walking_audio_source.isPlaying)
+                {
+                    walking_audio_source.Stop();
+                }
             }
-            played_land_audio = false;
             acceleration = Mathf.Abs(targetSpeed) > 0.0f ? groundAcceleration : groundDeceleration;
             newXVelocity = Mathf.MoveTowards(body.linearVelocityX, targetSpeed, acceleration * Time.fixedDeltaTime);
         }
         else
         {
+            walking_audio_source.Stop();
             acceleration = Mathf.Abs(airSpeed) > 0.0f ? airAcceleration : airDeceleration;
             newXVelocity = Mathf.MoveTowards(body.linearVelocityX, targetSpeed, acceleration * Time.fixedDeltaTime);
         }
@@ -209,6 +216,8 @@ public class PlayerController : MonoBehaviour
             if (!isGrounded && body.linearVelocityY <= 0.1f)
             {
                 isGrounded = true;
+                audio_source.PlayOneShot(isGroundPounding ? ground_pound : land_audio);
+
             }
         }
         else
