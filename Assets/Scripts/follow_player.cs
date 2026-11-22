@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class follow_player : MonoBehaviour
 {
@@ -23,6 +24,8 @@ public class follow_player : MonoBehaviour
 
     public Vector3 tutorial_offset;
     private bool isTutorialActive = false;
+
+    private Vector3 shakeOffset = Vector3.zero;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -59,7 +62,7 @@ public class follow_player : MonoBehaviour
 
             Vector3 smoothedPosition = Vector3.Lerp(transform.position, target_pos, smoothSpeed);
 
-            transform.position = smoothedPosition;
+            transform.position = smoothedPosition + shakeOffset;
         }
     }
 
@@ -77,6 +80,23 @@ public class follow_player : MonoBehaviour
         targetZoom = defautltZoom;
         camera.orthographicSize = Mathf.SmoothDamp(camera.orthographicSize, targetZoom, ref zoomVelocity, zoomSmoothSpeed);
         isTutorialActive = false;
+    }
+
+    public IEnumerator Shake(float duration, float magnitude)
+    {
+        float elapsed = 0f;
+
+        while(elapsed < duration)
+        {
+            float x = Random.Range(-1f, 1f) * magnitude;
+            float y = Random.Range(-1f, 1f) * magnitude;
+            shakeOffset = new Vector3(x, y, 0f);
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        shakeOffset = Vector3.zero;
     }
 
 }

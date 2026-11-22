@@ -7,7 +7,7 @@ public class Fireball : MonoBehaviour
 {
     private Rigidbody2D body;
 
-    [SerializeField] private float fireballSpeed;
+    public float fireballSpeed;
 
     private AudioSource audio_source;
     public AudioClip deflect_clip;

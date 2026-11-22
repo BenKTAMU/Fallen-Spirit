@@ -14,6 +14,9 @@ public class FireballLauncher : MonoBehaviour
     public float fireballLifetime = 5f;
 
     public AudioClip fireball_soundeffect;
+
+    public bool isDungeonLauncher = false;
+    
     AudioSource audio_source;
 
 
@@ -37,6 +40,10 @@ public class FireballLauncher : MonoBehaviour
     void Shoot()
     {
         toDestroy = Instantiate(fireballPrefab, firePoint.position, firePoint.rotation);
+        if(isDungeonLauncher)
+        {
+            toDestroy.GetComponent<Fireball>().fireballSpeed = 15f;
+        }
         StartCoroutine(DestroyFireball(toDestroy));
         audio_source.PlayOneShot(fireball_soundeffect);
     }
