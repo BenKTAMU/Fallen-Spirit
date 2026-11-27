@@ -37,6 +37,13 @@ public class BossController : MonoBehaviour
     private Coroutine attack2Coroutine;
     private bool doingAttack2 = false;
 
+    private Coroutine attack3Coroutine;
+    private bool doingAttack3 = false;
+
+    public float attack3_double_shot_delay = 0.3f;
+
+    public float attack3_cooldown_delay = 0.7f;
+
 
     //BOSS ATTACK 2
 
@@ -65,6 +72,10 @@ public class BossController : MonoBehaviour
         {
             attack2Coroutine = StartCoroutine(DoAttack2());
         }
+        else if(attack_phase == 2 && !doingAttack3 && shield_active)
+        {
+            attack3Coroutine = StartCoroutine(DoAttack3());
+        }
 
     }
 
@@ -85,6 +96,7 @@ public class BossController : MonoBehaviour
         StartCoroutine(ActivateShield());
         attack_phase++;
         if (attack_phase == 1) attack2Coroutine = StartCoroutine(DoAttack2(1f));
+        if (attack_phase == 2) attack3Coroutine = StartCoroutine(DoAttack3());
     }
 
     public void ShieldHit()
@@ -103,6 +115,12 @@ public class BossController : MonoBehaviour
             StopCoroutine(attack2Coroutine);
             attack2Coroutine = null;
             doingAttack2 = false;
+        }
+        else if(attack_phase == 2)
+        {
+            StopCoroutine(attack3Coroutine);
+            attack3Coroutine = null;
+            doingAttack3 = false;
         }
     }
 
@@ -144,7 +162,7 @@ public class BossController : MonoBehaviour
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
         GameObject attack2_2 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
-        GameObject attack2_3 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint3.rotation);
+        GameObject attack2_3 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
 
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
@@ -162,8 +180,68 @@ public class BossController : MonoBehaviour
         GameObject attack1_2 = Instantiate(attack1_prefab, attack2_launch_point.position, attack2_launch_point.rotation);
         attack1_2.GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * attack1_speed * 0.3f;
 
+        yield return new WaitUntil(() => attack1_2 == null);
         doingAttack2 = false;
 
+    }
+
+    IEnumerator DoAttack3(float delay_increase = 0f)
+    {
+        doingAttack3 = true;
+        yield return new WaitForSeconds(attack_start_delay + delay_increase);
+
+        //First attack
+
+        GameObject attack2 = Instantiate(attack2_prefab, spawnPoint1.position + Vector3.left * 2.0f, spawnPoint1.rotation);
+        yield return new WaitForSeconds(attack3_double_shot_delay);
+        GameObject attack2_2 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
+
+        yield return new WaitForSeconds(attack3_cooldown_delay);
+
+        //Second attack
+
+        GameObject attack2_3 = Instantiate(attack2_prefab, spawnPoint2.position + Vector3.left * 2.0f, spawnPoint2.rotation);
+        yield return new WaitForSeconds(attack3_double_shot_delay);
+        GameObject attack2_4 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
+
+    
+        GameObject attack2_5 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
+        yield return new WaitForSeconds(attack3_double_shot_delay);
+        GameObject attack2_6 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
+
+
+        yield return new WaitForSeconds(attack3_cooldown_delay);
+
+        //Third attack
+
+        GameObject attack2_7 = Instantiate(attack2_prefab, spawnPoint3.position + Vector3.left * 2.0f, spawnPoint3.rotation);
+        yield return new WaitForSeconds(attack3_double_shot_delay);
+        GameObject attack2_8 = Instantiate(attack2_prefab, spawnPoint3.position, spawnPoint3.rotation);
+
+        GameObject attack2_9 = Instantiate(attack2_prefab, spawnPoint2.position + Vector3.left * 2.0f, spawnPoint2.rotation);
+        yield return new WaitForSeconds(attack3_double_shot_delay);
+        GameObject attack2_10 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
+
+        yield return new WaitForSeconds(attack3_cooldown_delay);
+
+        //Fourth attack
+
+        GameObject attack2_11 = Instantiate(attack2_prefab, spawnPoint1.position + Vector3.left * 2.0f, spawnPoint1.rotation);
+        yield return new WaitForSeconds(attack3_double_shot_delay);
+        GameObject attack2_12 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
+
+        GameObject attack2_13 = Instantiate(attack2_prefab, spawnPoint2.position + Vector3.left * 2.0f, spawnPoint2.rotation);
+        yield return new WaitForSeconds(attack3_double_shot_delay);
+        GameObject attack2_14 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
+
+        yield return new WaitForSeconds(attack3_cooldown_delay + 1f);
+
+        GameObject attack1_2 = Instantiate(attack1_prefab, attack2_launch_point.position, attack2_launch_point.rotation);
+        attack1_2.GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * attack1_speed * 0.3f;
+
+        yield return new WaitUntil(() => attack1_2 == null);
+
+        doingAttack3 = false;
     }
 
     IEnumerator DoAttack1()

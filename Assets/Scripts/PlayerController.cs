@@ -65,6 +65,9 @@ public class PlayerController : MonoBehaviour
 
     public bool canMoveHorizontally = true;
 
+    public float groundPoundCooldown = 1.0f;
+    private bool canGroundPound = true;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -184,7 +187,7 @@ public class PlayerController : MonoBehaviour
         }
         else anim.SetFloat("yVelocity", body.linearVelocityY);
 
-        if (Input.GetKeyDown(KeyCode.S) && powerUps.hasBoots && !isGrounded)
+        if (Input.GetKeyDown(KeyCode.S) && powerUps.hasBoots && !isGrounded && canGroundPound)
         {
             body.linearVelocity = Vector2.down * Physics2D.gravity.y * (groundPoundForce);
             isGroundPounding = true;
@@ -357,6 +360,9 @@ public class PlayerController : MonoBehaviour
     {
         yield return new WaitForSeconds(0.5f);
         isGroundPounding = false;
+        canGroundPound = false;
+        yield return new WaitForSeconds(groundPoundCooldown);
+        canGroundPound = true;
     }
 
     private void OnDrawGizmosSelected()

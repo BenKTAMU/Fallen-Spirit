@@ -10,6 +10,9 @@ public class BossAttack : MonoBehaviour
 
     public GameObject explosionPrefab;
 
+    private int num_boss_deflects = 0;
+    private int times_boss_hit = 0;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,13 +31,39 @@ public class BossAttack : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
+
+        BossController bossController = other.collider.GetComponentInParent<BossController>();
+
+
+        if(bossController != null)
+        {
+            if(bossController.attack_phase == 1)
+            {
+                num_boss_deflects = 1;
+            }
+            else if(bossController.attack_phase == 2)
+            {
+                num_boss_deflects = 2;
+            }
+        }
+
+
         if (other.collider.CompareTag("forcefield"))
         {
             Debug.Log("Deflected");
             Vector2 newDir = -transform.right;
             transform.right = newDir;
             transform.position += (UnityEngine.Vector3)(newDir * 0.10f);
-            body.linearVelocity = newDir * body.linearVelocity.magnitude * 3f;
+
+            if(times_boss_hit == num_boss_deflects)
+            {
+                body.linearVelocity = newDir * other.relativeVelocity.magnitude * 3f;
+            }
+            else
+            {
+                body.linearVelocity = newDir * other.relativeVelocity.magnitude * 1.1f;
+            }
+
             attackCollider.excludeLayers = LayerMask.GetMask("PlayerShielded", "Player");
             sr.color = new Color(0.5f, 0f, 0.5f);
             attackLight.enabled = true;
@@ -42,7 +71,7 @@ public class BossAttack : MonoBehaviour
         }
         else
         {
-            if (other.collider.CompareTag("enemy"))
+            if (other.collider.CompareTag("enemy") && times_boss_hit == num_boss_deflects) 
             {
                 Debug.Log("Hit Boss");
                 other.collider.GetComponentInParent<BossController>().ShieldHit();
@@ -53,8 +82,26 @@ public class BossAttack : MonoBehaviour
                     GameObject explosion = Instantiate(explosionPrefab, contactPoint, Quaternion.identity);
                     Destroy(explosion, 0.9f); 
                 }
+                Destroy(gameObject);
             }
-            Destroy(gameObject);
+            else if(other.collider.CompareTag("enemy") && times_boss_hit < num_boss_deflects)
+            {
+                Debug.Log("Deflected");
+                Vector2 newDir = -transform.right;
+                transform.right = newDir;
+                transform.position += (UnityEngine.Vector3)(newDir * 0.10f);
+                body.linearVelocity = newDir * other.relativeVelocity.magnitude * 1.2f;
+                attackCollider.excludeLayers = LayerMask.GetMask("Boss");
+                sr.color = new Color(0.5f, 0f, 0.5f);
+                attackLight.enabled = true;
+                times_boss_hit++;
+            }
+
+            else
+            {
+                Destroy(gameObject);
+            }
+
         }
         
     }
