@@ -20,6 +20,8 @@ public class PowerUps : MonoBehaviour
     public GameObject helmetLight;
 
     public tutorial_controller tutorialController;
+
+    public PlayerController playerController;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -43,6 +45,7 @@ public class PowerUps : MonoBehaviour
             boots.SetActive(false);
             PickupItemPlayer.PlayOneShot(PickupItem);
             tutorialController.showTutorial(tutorial_controller.TutorialType.GroundPound);
+            playerController.UpdateRunAnimation();
         }
         else if (collision.gameObject.CompareTag("armor"))
         {
@@ -50,6 +53,7 @@ public class PowerUps : MonoBehaviour
             armor.SetActive(false);
             PickupItemPlayer.PlayOneShot(PickupItem);
             tutorialController.showTutorial(tutorial_controller.TutorialType.Shield);
+            playerController.UpdateRunAnimation();
         }
         else if (collision.gameObject.CompareTag("helmet"))
         {
@@ -57,6 +61,7 @@ public class PowerUps : MonoBehaviour
             helmetLight.SetActive(true);
             helmet.SetActive(false);
             PickupItemPlayer.PlayOneShot(PickupItem);
+            playerController.UpdateRunAnimation();
         }
     }
 }

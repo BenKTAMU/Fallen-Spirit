@@ -62,6 +62,8 @@ public class BossController : MonoBehaviour
     public GameObject bossCanvasHelmet2;
     public GameObject bossCanvasHelmet3;
 
+    public GameObject winScreen;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -114,6 +116,7 @@ public class BossController : MonoBehaviour
         attack_phase++;
         if (attack_phase == 1) attack2Coroutine = StartCoroutine(DoAttack2(1f));
         if (attack_phase == 2) attack3Coroutine = StartCoroutine(DoAttack3());
+        if (attack_phase > 2) WinGame();
     }
 
     public void ShieldHit()
@@ -197,7 +200,20 @@ public class BossController : MonoBehaviour
         GameObject attack1_2 = Instantiate(attack1_prefab, attack2_launch_point.position, attack2_launch_point.rotation);
         attack1_2.GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * attack1_speed * 0.3f;
 
-        yield return new WaitUntil(() => attack1_2 == null);
+
+        float max_wait_time = 4.0f;
+        float elapsed_time = 0.0f;
+        while (elapsed_time < max_wait_time && attack1_2 != null)
+        {
+            elapsed_time += Time.deltaTime;
+            yield return null;
+        }
+
+        if(attack1_2 != null)
+        {
+            Destroy(attack1_2);
+        }
+
         doingAttack2 = false;
 
     }
@@ -256,7 +272,18 @@ public class BossController : MonoBehaviour
         GameObject attack1_2 = Instantiate(attack1_prefab, attack2_launch_point.position, attack2_launch_point.rotation);
         attack1_2.GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * attack1_speed * 0.3f;
 
-        yield return new WaitUntil(() => attack1_2 == null);
+        float max_wait_time = 5.0f;
+        float elapsed_time = 0.0f;
+        while (elapsed_time < max_wait_time && attack1_2 != null)
+        {
+            elapsed_time += Time.deltaTime;
+            yield return null;
+        }
+
+        if (attack1_2 != null)
+        {
+            Destroy(attack1_2);
+        }
 
         doingAttack3 = false;
     }
@@ -352,5 +379,19 @@ public class BossController : MonoBehaviour
         rb.gravityScale = 0;
         rb.linearVelocity = Vector2.zero;
         transform.position = startPosition;
+    }
+
+    void WinGame()
+    {
+        StopAllCoroutines();
+        boss_active = false;
+        shield_active = false;
+        boss_shield.SetActive(false);
+        bossCanvas.SetActive(false);
+
+        winScreen.SetActive(true);
+
+        Time.timeScale = 0f; // Pause the game
+
     }
 }

@@ -74,6 +74,14 @@ public class PlayerController : MonoBehaviour
     public GameObject bossCanvasHelmet2;
     public GameObject bossCanvasHelmet3;
 
+
+    public AnimationClip baseRunClip;
+    public AnimationClip bootsRunClip;
+    public AnimationClip armorRunClip;
+    public AnimationClip helmetRunClip;
+
+    private AnimatorOverrideController overrideController;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -81,6 +89,8 @@ public class PlayerController : MonoBehaviour
         playerLayer = LayerMask.NameToLayer("Player");
         playerShieldedLayer = LayerMask.NameToLayer("PlayerShielded");
         anim = GetComponent<Animator>();
+        overrideController = new AnimatorOverrideController(anim.runtimeAnimatorController);
+        anim.runtimeAnimatorController = overrideController;
         sr = GetComponent<SpriteRenderer>();
         audio_source = GetComponent<AudioSource>();
     }
@@ -201,8 +211,10 @@ public class PlayerController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.S) && powerUps.hasBoots && !isGrounded && canGroundPound)
         {
+
             body.linearVelocity = Vector2.down * Physics2D.gravity.y * (groundPoundForce);
             isGroundPounding = true;
+            canGroundPound = false;
         }
 
         if (Input.GetMouseButtonDown(0) && powerUps.hasArmor)
@@ -384,7 +396,6 @@ public class PlayerController : MonoBehaviour
     {
         yield return new WaitForSeconds(0.5f);
         isGroundPounding = false;
-        canGroundPound = false;
         yield return new WaitForSeconds(groundPoundCooldown);
         canGroundPound = true;
     }
@@ -424,5 +435,25 @@ public class PlayerController : MonoBehaviour
             bossCanvasHelmet2.SetActive(false);
             bossCanvasHelmet3.SetActive(false);
         }
+    }
+
+    public void UpdateRunAnimation()
+    {
+        AnimationClip targetClip = baseRunClip;
+
+        if (powerUps.hasHelmet)
+        {
+            targetClip = helmetRunClip;
+        }
+        else if (powerUps.hasArmor)
+        {
+            targetClip = armorRunClip;
+        }
+        else if (powerUps.hasBoots)
+        {
+            targetClip = bootsRunClip;
+        }
+
+        overrideController[baseRunClip] = targetClip;
     }
 }
