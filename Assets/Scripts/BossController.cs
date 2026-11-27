@@ -53,12 +53,23 @@ public class BossController : MonoBehaviour
 
     public float attack2_cooldown_delay = 1f;
 
+    public bool boss_active = false;
+
+    private Vector3 startPosition;
+
+    public GameObject bossCanvas;
+    public GameObject bossCanvasHelmet1;
+    public GameObject bossCanvasHelmet2;
+    public GameObject bossCanvasHelmet3;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         GetComponent<SpriteRenderer>().enabled = false;
         boss_shield.SetActive(false);
         attack_flash_light.intensity = 0;
+        startPosition = transform.position;
+
     }
 
     // Update is called once per frame
@@ -66,6 +77,7 @@ public class BossController : MonoBehaviour
     {
         if(attack_phase == 0 && !doingAttack1 && shield_active)
         {
+            
             attack1Coroutine = StartCoroutine(DoAttack1());
         }
         else if(attack_phase == 1 && !doingAttack2 && shield_active)
@@ -84,8 +96,13 @@ public class BossController : MonoBehaviour
         if (started) return;
 
         started = true;
+        boss_active = true;
         GetComponent<SpriteRenderer>().enabled = true;
         GetComponent<Rigidbody2D>().gravityScale = 4;
+        bossCanvas.SetActive(true);
+        bossCanvasHelmet1.SetActive(true);
+        bossCanvasHelmet2.SetActive(true);
+        bossCanvasHelmet3.SetActive(true);
         StartCoroutine(ActivateShield());
         attack1Coroutine = StartCoroutine(DoAttack1());
     }
@@ -246,7 +263,8 @@ public class BossController : MonoBehaviour
 
     IEnumerator DoAttack1()
     {
-
+        
+        boss_active = true;
         doingAttack1 = true;
         yield return new WaitForSeconds(attack_start_delay);
 
@@ -307,5 +325,32 @@ public class BossController : MonoBehaviour
             StartCoroutine(ActivateShield());
             StartCoroutine(DoAttack1());
         }
+    }
+
+    public void ResetBoss()
+    {
+        StopAllCoroutines();
+
+        started = false;
+        boss_active = false;
+        attack_phase = 0;
+        has_been_hit = false;
+        shield_active = false;
+
+        doingAttack1 = false;
+        doingAttack2 = false;
+        doingAttack3 = false;
+        attack1Coroutine = null;
+        attack2Coroutine = null;
+        attack3Coroutine = null;
+
+        boss_shield.SetActive(false);
+        attack_flash_light.intensity = 0;
+        GetComponent<SpriteRenderer>().enabled = false;
+
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        rb.gravityScale = 0;
+        rb.linearVelocity = Vector2.zero;
+        transform.position = startPosition;
     }
 }

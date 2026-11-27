@@ -68,6 +68,12 @@ public class PlayerController : MonoBehaviour
     public float groundPoundCooldown = 1.0f;
     private bool canGroundPound = true;
 
+    public int bossLives = 3;
+
+    public GameObject bossCanvasHelmet1;
+    public GameObject bossCanvasHelmet2;
+    public GameObject bossCanvasHelmet3;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -85,6 +91,12 @@ public class PlayerController : MonoBehaviour
         Debug.Log("Game Over");
         player_follower.follow_boss = false;
         transform.position = respawnPoint.transform.position;
+
+        if(boss.boss_active == true)
+        {
+            bossLives = 3;
+            boss.ResetBoss();
+        }
     }
 
     void Awake()
@@ -243,7 +255,19 @@ public class PlayerController : MonoBehaviour
 
         if (collision.gameObject.tag == "Attack" && !forceField.activeSelf)
         {
-            Die();
+            if(boss.boss_active == true)
+            {
+                bossLives--;
+                UpdateBossCanvas();
+                if(bossLives <= 0)
+                {
+                    Die();
+                }
+            }
+            else
+            {
+                Die();
+            }
         }
 
         if (collision.gameObject.tag == "enemy")
@@ -371,6 +395,34 @@ public class PlayerController : MonoBehaviour
         {
             Gizmos.color = isGrounded ? Color.green : Color.red;
             Gizmos.DrawWireSphere(groundCheck.position, checkRadius);
+        }
+    }
+
+    public void UpdateBossCanvas()
+    {
+        if(bossLives == 3)
+        {
+            bossCanvasHelmet1.SetActive(true);
+            bossCanvasHelmet2.SetActive(true);
+            bossCanvasHelmet3.SetActive(true);
+        }
+        else if(bossLives == 2)
+        {
+            bossCanvasHelmet1.SetActive(true);
+            bossCanvasHelmet2.SetActive(true);
+            bossCanvasHelmet3.SetActive(false);
+        }
+        else if(bossLives == 1)
+        {
+            bossCanvasHelmet1.SetActive(true);
+            bossCanvasHelmet2.SetActive(false);
+            bossCanvasHelmet3.SetActive(false);
+        }
+        else if(bossLives <= 0)
+        {
+            bossCanvasHelmet1.SetActive(false);
+            bossCanvasHelmet2.SetActive(false);
+            bossCanvasHelmet3.SetActive(false);
         }
     }
 }
