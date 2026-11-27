@@ -99,6 +99,11 @@ public class follow_player : MonoBehaviour
         shakeOffset = Vector3.zero;
     }
 
+    public void resetShake()
+    {
+        shakeOffset = Vector3.zero;
+    }
+
 }
 
 

@@ -61,4 +61,19 @@ public class DungeonManager : MonoBehaviour
             yield return new WaitForSeconds(breakDuration);        
         }
     }
+
+    public void DeactivateFireballLaunchers()
+    {
+        StopAllCoroutines();
+
+        cameraFollow.resetShake();
+
+        foreach(FireballLauncher launcher in fireballLaunchers)
+        {
+            launcher.fireRate = 9999999f;
+            launcher.nextFireTime = Time.time + 9999999f;
+        }
+
+        activated = false;
+    }
 }

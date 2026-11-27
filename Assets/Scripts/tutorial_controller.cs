@@ -102,6 +102,7 @@ public class tutorial_controller : MonoBehaviour
         {
             bool fireballBlocked = false;
             tutorialFireballLauncher.fireRate = 2.0f;
+            tutorialFireballLauncher.nextFireTime = Time.time + 1.0f;
             Action onBlocked = () => fireballBlocked = true;
             Fireball.OnFireballBlocked += onBlocked;
             yield return new WaitUntil(() => fireballBlocked);
