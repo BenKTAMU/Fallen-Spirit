@@ -64,6 +64,12 @@ public class BossController : MonoBehaviour
 
     public GameObject winScreen;
 
+
+    private AudioSource audioSource;
+
+    public AudioClip attack1Sound;
+    public AudioClip attack2Sound;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -71,6 +77,7 @@ public class BossController : MonoBehaviour
         boss_shield.SetActive(false);
         attack_flash_light.intensity = 0;
         startPosition = transform.position;
+        audioSource = GetComponent<AudioSource>();
 
     }
 
@@ -177,26 +184,35 @@ public class BossController : MonoBehaviour
 
         yield return new WaitForSeconds(attack_start_delay + delay_increase);
 
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
         
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_2 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_3 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
 
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_4 = Instantiate(attack2_prefab, spawnPoint3.position, spawnPoint3.rotation);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_5 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
 
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
         //6767676767676767
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_6 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_7 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
 
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
+
+        audioSource.PlayOneShot(attack1Sound);
         GameObject attack1_2 = Instantiate(attack1_prefab, attack2_launch_point.position, attack2_launch_point.rotation);
         attack1_2.GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * attack1_speed * 0.3f;
 
@@ -225,50 +241,63 @@ public class BossController : MonoBehaviour
 
         //First attack
 
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2 = Instantiate(attack2_prefab, spawnPoint1.position + Vector3.left * 2.0f, spawnPoint1.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_2 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
 
         yield return new WaitForSeconds(attack3_cooldown_delay);
 
         //Second attack
 
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_3 = Instantiate(attack2_prefab, spawnPoint2.position + Vector3.left * 2.0f, spawnPoint2.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_4 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
 
-    
-        GameObject attack2_5 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
+        audioSource.PlayOneShot(attack2Sound);
+        GameObject attack2_5 = Instantiate(attack2_prefab, spawnPoint1.position + Vector3.left * 2.0f, spawnPoint1.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_6 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
 
 
         yield return new WaitForSeconds(attack3_cooldown_delay);
 
         //Third attack
-
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_7 = Instantiate(attack2_prefab, spawnPoint3.position + Vector3.left * 2.0f, spawnPoint3.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_8 = Instantiate(attack2_prefab, spawnPoint3.position, spawnPoint3.rotation);
 
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_9 = Instantiate(attack2_prefab, spawnPoint2.position + Vector3.left * 2.0f, spawnPoint2.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_10 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
 
         yield return new WaitForSeconds(attack3_cooldown_delay);
 
         //Fourth attack
 
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_11 = Instantiate(attack2_prefab, spawnPoint1.position + Vector3.left * 2.0f, spawnPoint1.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_12 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
 
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_13 = Instantiate(attack2_prefab, spawnPoint2.position + Vector3.left * 2.0f, spawnPoint2.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
+        audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_14 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
 
         yield return new WaitForSeconds(attack3_cooldown_delay + 1f);
 
+        audioSource.PlayOneShot(attack1Sound);
         GameObject attack1_2 = Instantiate(attack1_prefab, attack2_launch_point.position, attack2_launch_point.rotation);
         attack1_2.GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * attack1_speed * 0.3f;
 
@@ -298,6 +327,7 @@ public class BossController : MonoBehaviour
         for (int i = 0; i < num_phase_1_attacks; i++)
         {
             GameObject attack1 = Instantiate(attack1_prefab, attack2_launch_point.position, attack2_launch_point.rotation);
+            audioSource.PlayOneShot(attack1Sound);
             attack1.GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * attack1_speed;
             yield return new WaitForSeconds(attack_cooldown_delay);
         }

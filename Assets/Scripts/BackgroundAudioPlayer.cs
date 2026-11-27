@@ -12,6 +12,10 @@ public class BackgroundAudioPlayer : MonoBehaviour
     public AudioSource player;
     public AudioSource die_player;
 
+    public AudioSource groundShake_player;
+
+    public AudioClip groundShake;
+
     private int death_clips_playing = 0;
 
     public bool play_audio = true;
@@ -27,6 +31,7 @@ public class BackgroundAudioPlayer : MonoBehaviour
     IEnumerator PlayMain()
     {
         yield return new WaitForSeconds(intro_clip.length);
+        player.clip = repeat_clip;
 
         player.loop = true;
         player.Play();
@@ -37,6 +42,11 @@ public class BackgroundAudioPlayer : MonoBehaviour
     public void PlayDieSound()
     {
         StartCoroutine(PlayDieSoundAsync());
+    }
+
+    public void PlayGroundShakeSound()
+    {
+        groundShake_player.PlayOneShot(groundShake);
     }
 
     IEnumerator PlayDieSoundAsync()

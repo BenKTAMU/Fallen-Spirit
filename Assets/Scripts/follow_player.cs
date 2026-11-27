@@ -27,6 +27,8 @@ public class follow_player : MonoBehaviour
 
     private Vector3 shakeOffset = Vector3.zero;
 
+    public BackgroundAudioPlayer backgroundAudioPlayer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -85,6 +87,7 @@ public class follow_player : MonoBehaviour
     public IEnumerator Shake(float duration, float magnitude)
     {
         float elapsed = 0f;
+        backgroundAudioPlayer.PlayGroundShakeSound();
 
         while(elapsed < duration)
         {
