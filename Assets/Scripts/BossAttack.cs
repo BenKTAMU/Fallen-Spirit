@@ -13,6 +13,10 @@ public class BossAttack : MonoBehaviour
     private int num_boss_deflects = 0;
     private int times_boss_hit = 0;
 
+    private float currentSpeed;
+
+    private TrailRenderer trailRenderer;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,12 +25,35 @@ public class BossAttack : MonoBehaviour
         attackCollider = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
         attackLight = GetComponent<Light2D>();
+        trailRenderer = GetComponent<TrailRenderer>();
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    void FixedUpdate()
+    {
+        if(body.linearVelocity.magnitude > 0.01f)
+        {
+            currentSpeed = body.linearVelocity.magnitude;
+        }        
+    }
+
+    void LateUpdate()
+    {
+        float speed = body.linearVelocity.magnitude;
+        if (speed > 0.01f)
+        {
+            trailRenderer.emitting = true;
+            trailRenderer.time = Mathf.Clamp(2f / speed, 0.005f, 2f);
+        }
+        else
+        {
+            trailRenderer.emitting = false;
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D other)
@@ -57,16 +84,16 @@ public class BossAttack : MonoBehaviour
 
             if(times_boss_hit == num_boss_deflects)
             {
-                body.linearVelocity = newDir * other.relativeVelocity.magnitude * 3f;
+                body.linearVelocity = newDir * currentSpeed * 3.0f;
             }
             else
             {
-                body.linearVelocity = newDir * other.relativeVelocity.magnitude * 1.1f;
+                body.linearVelocity = newDir * currentSpeed * 1.1f;
             }
 
+            SetColor(new Color(0.8f, 0f, 1.0f));
             attackCollider.excludeLayers = LayerMask.GetMask("PlayerShielded", "Player");
-            sr.color = new Color(0.5f, 0f, 0.5f);
-            attackLight.enabled = true;
+
 
         }
         else
@@ -92,8 +119,7 @@ public class BossAttack : MonoBehaviour
                 transform.position += (UnityEngine.Vector3)(newDir * 0.10f);
                 body.linearVelocity = newDir * other.relativeVelocity.magnitude * 1.2f;
                 attackCollider.excludeLayers = LayerMask.GetMask("Boss");
-                sr.color = new Color(0.5f, 0f, 0.5f);
-                attackLight.enabled = true;
+                SetColor(new Color(1.0f, 0f, 0.0f));
                 times_boss_hit++;
             }
 
@@ -104,5 +130,16 @@ public class BossAttack : MonoBehaviour
 
         }
         
+    }
+
+
+    private void SetColor(Color color)
+    {
+        sr.color = color;
+        attackLight.color = color;
+        attackLight.enabled = true;
+        
+        trailRenderer.startColor = color;
+        trailRenderer.endColor = new Color(color.r, color.g, color.b, 0f);
     }
 }

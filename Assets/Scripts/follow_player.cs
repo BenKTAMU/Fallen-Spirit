@@ -20,6 +20,8 @@ public class follow_player : MonoBehaviour
     public float tutorialZoom = 4f;
     public float zoomSmoothSpeed = 0.125f;
 
+    public float bossViewportX = 0.85f;
+
     private float targetZoom;
 
     public Vector3 tutorial_offset;
@@ -52,8 +54,10 @@ public class follow_player : MonoBehaviour
             if (follow_boss && boss != null)
             {
                 targetZoom = bossZoom;
+                float halfWidth = camera.orthographicSize * camera.aspect;
+                float offsetX = (0.5f - bossViewportX) * 2f * halfWidth;
                 camera.orthographicSize = Mathf.SmoothDamp(camera.orthographicSize, targetZoom, ref zoomVelocity, zoomSmoothSpeed);
-                target_pos = new Vector3(boss.position.x + boss_offset.x, boss.position.y + boss_offset.y, -10);
+                target_pos = new Vector3(boss.position.x + offsetX, boss.position.y + boss_offset.y, -10);
             }
             else
             {
