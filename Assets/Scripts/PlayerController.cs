@@ -82,6 +82,9 @@ public class PlayerController : MonoBehaviour
 
     private AnimatorOverrideController overrideController;
 
+
+    public GameObject pauseMenu;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -117,6 +120,15 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            pauseMenu.SetActive(!pauseMenu.activeSelf);
+            Time.timeScale = pauseMenu.activeSelf ? 0f : 1f;
+        }
+
+
         float horizontalInput = canMoveHorizontally ? Input.GetAxisRaw("Horizontal") : 0f;
         if (!isGrounded && isTouchingWall(horizontalInput))
         {
