@@ -85,6 +85,8 @@ public class PlayerController : MonoBehaviour
 
     public GameObject pauseMenu;
 
+    public GameObject bossHitParticleEffect;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -303,22 +305,16 @@ public class PlayerController : MonoBehaviour
         {
             bool on_top = false;
 
-            foreach (ContactPoint2D point in collision.contacts)
-            {
-                if (Vector2.Dot(Vector2.up, point.normal) > 0.4f)
-                {
-                    on_top = true;
-                    break;
-                }
-            }
+
 
             if (isGroundPounding)
             {
-                body.linearVelocity = new Vector2(body.linearVelocity.x + (jumpForce * 0.5f), jumpForce * 3f);
+                body.linearVelocity = new Vector2(body.linearVelocity.x + (jumpForce * -4f), jumpForce * 3f);
                 Debug.Log("Pounded enemy");
                 BossController bc = collision.gameObject.GetComponent<BossController>();
                 StartCoroutine(StopGroundPounding());
                 bc.Hit();
+                Instantiate(bossHitParticleEffect, collision.contacts[0].point, Quaternion.identity);
 
                 // if (bc.boss_shield.activeSelf)
                 // {
