@@ -24,7 +24,6 @@ public class BackgroundAudioPlayer : MonoBehaviour
     void Start()
     {
         player.PlayOneShot(intro_clip);
-
         StartCoroutine(PlayMain());
     }
 
@@ -37,6 +36,21 @@ public class BackgroundAudioPlayer : MonoBehaviour
         player.Play();
 
         die_player.clip = die_clip;
+    }
+
+    public void FadeOut()
+    {
+        StartCoroutine(FadeOutAsync());
+    }
+
+    IEnumerator FadeOutAsync()
+    {
+        for (int i = 20; i >= 0; i--)
+        {
+            player.volume = i * 0.05f;
+            yield return new WaitForSeconds(0.05f);
+        }
+        player.Stop();
     }
 
     public void PlayDieSound()
