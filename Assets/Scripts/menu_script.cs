@@ -25,4 +25,10 @@ public class menu_script : MonoBehaviour
     {
         Application.Quit();
     }
+
+    public void OnResumeClicked()
+    {
+        Time.timeScale = 1.0f;
+        GetComponentInParent<Canvas>().gameObject.SetActive(false);
+    }
 }

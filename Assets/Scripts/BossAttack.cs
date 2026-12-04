@@ -17,6 +17,8 @@ public class BossAttack : MonoBehaviour
 
     private TrailRenderer trailRenderer;
 
+    private Vector2 currentDir = Vector2.left;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,6 +41,7 @@ public class BossAttack : MonoBehaviour
         if(body.linearVelocity.magnitude > 0.01f)
         {
             currentSpeed = body.linearVelocity.magnitude;
+            currentDir = body.linearVelocity.normalized;
         }        
     }
 
@@ -78,7 +81,7 @@ public class BossAttack : MonoBehaviour
         if (other.collider.CompareTag("forcefield"))
         {
             Debug.Log("Deflected");
-            Vector2 newDir = -transform.right;
+            Vector2 newDir = -currentDir;
             transform.right = newDir;
             transform.position += (UnityEngine.Vector3)(newDir * 0.10f);
 

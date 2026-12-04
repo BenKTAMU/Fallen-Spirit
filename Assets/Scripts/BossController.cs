@@ -73,6 +73,8 @@ public class BossController : MonoBehaviour
     public GameObject bossHitParticleEffect;
     public GameObject bigBossHitParticleEffect;
 
+    private Animator anim;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -80,9 +82,11 @@ public class BossController : MonoBehaviour
     {
         GetComponent<SpriteRenderer>().enabled = false;
         boss_shield.SetActive(false);
-        attack_flash_light.intensity = 0;
+        // attack_flash_light.intensity = 0;
         startPosition = transform.position;
         audioSource = GetComponent<AudioSource>();
+
+        anim = GetComponent<Animator>();
 
     }
 
@@ -134,7 +138,9 @@ public class BossController : MonoBehaviour
     public void ShieldHit()
     {
         Debug.Log("Shield Hit");
+        anim.SetTrigger("Hit");
         shield_active = false;
+        anim.ResetTrigger("Ready");
         StartCoroutine(DeactivateShield());
         if(attack_phase == 0)
         {
@@ -159,12 +165,13 @@ public class BossController : MonoBehaviour
     IEnumerator ActivateShield()
     {
         yield return new WaitForSeconds(shield_activate_delay);
+        anim.SetTrigger("Ready");
         boss_shield.SetActive(true);
         boss_shield.transform.localScale = new Vector2(0.0f, 0.0f);
 
-        for (int i = 1; i <= 11; i++) // scale to 1.1
+        for (int i = 1; i <= 44; i++) // scale to 1.1
         {
-            boss_shield.transform.localScale = new Vector2(0.1f * i, 0.1f * i);
+            boss_shield.transform.localScale = new Vector2(0.5f * i, 0.5f * i);
             yield return new WaitForSeconds(shield_poweron_delay);
         }
         shield_active = true;
@@ -186,6 +193,7 @@ public class BossController : MonoBehaviour
     {
 
         doingAttack2 = true;
+        anim.SetTrigger("Attack");
 
         yield return new WaitForSeconds(attack_start_delay + delay_increase);
 
@@ -194,6 +202,7 @@ public class BossController : MonoBehaviour
         
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
+        anim.SetTrigger("Attack");
         audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_2 = Instantiate(attack2_prefab, spawnPoint2.position, spawnPoint2.rotation);
         audioSource.PlayOneShot(attack2Sound);
@@ -201,6 +210,7 @@ public class BossController : MonoBehaviour
 
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
+        anim.SetTrigger("Attack");
         audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_4 = Instantiate(attack2_prefab, spawnPoint3.position, spawnPoint3.rotation);
         audioSource.PlayOneShot(attack2Sound);
@@ -209,6 +219,7 @@ public class BossController : MonoBehaviour
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
         //6767676767676767
+        anim.SetTrigger("Attack");
         audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_6 = Instantiate(attack2_prefab, spawnPoint1.position, spawnPoint1.rotation);
         audioSource.PlayOneShot(attack2Sound);
@@ -216,7 +227,7 @@ public class BossController : MonoBehaviour
 
         yield return new WaitForSeconds(attack2_cooldown_delay);
 
-
+        anim.SetTrigger("Attack");
         audioSource.PlayOneShot(attack1Sound);
         GameObject attack1_2 = Instantiate(attack1_prefab, attack2_launch_point.position, attack2_launch_point.rotation);
         attack1_2.GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * attack1_speed * 0.3f;
@@ -246,6 +257,7 @@ public class BossController : MonoBehaviour
 
         //First attack
 
+        anim.SetTrigger("Attack");
         audioSource.PlayOneShot(attack2Sound);
         GameObject attack2 = Instantiate(attack2_prefab, spawnPoint1.position + Vector3.left * 2.0f, spawnPoint1.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
@@ -255,7 +267,7 @@ public class BossController : MonoBehaviour
         yield return new WaitForSeconds(attack3_cooldown_delay);
 
         //Second attack
-
+        anim.SetTrigger("Attack");
         audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_3 = Instantiate(attack2_prefab, spawnPoint2.position + Vector3.left * 2.0f, spawnPoint2.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
@@ -272,6 +284,7 @@ public class BossController : MonoBehaviour
         yield return new WaitForSeconds(attack3_cooldown_delay);
 
         //Third attack
+        anim.SetTrigger("Attack");
         audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_7 = Instantiate(attack2_prefab, spawnPoint3.position + Vector3.left * 2.0f, spawnPoint3.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
@@ -287,7 +300,7 @@ public class BossController : MonoBehaviour
         yield return new WaitForSeconds(attack3_cooldown_delay);
 
         //Fourth attack
-
+        anim.SetTrigger("Attack");
         audioSource.PlayOneShot(attack2Sound);
         GameObject attack2_11 = Instantiate(attack2_prefab, spawnPoint1.position + Vector3.left * 2.0f, spawnPoint1.rotation);
         yield return new WaitForSeconds(attack3_double_shot_delay);
@@ -331,6 +344,7 @@ public class BossController : MonoBehaviour
 
         for (int i = 0; i < num_phase_1_attacks; i++)
         {
+            anim.SetTrigger("Attack");
             GameObject attack1 = Instantiate(attack1_prefab, attack2_launch_point.position, attack2_launch_point.rotation);
             audioSource.PlayOneShot(attack1Sound);
             attack1.GetComponent<Rigidbody2D>().linearVelocity = Vector2.left * attack1_speed;
@@ -354,7 +368,7 @@ public class BossController : MonoBehaviour
 
         for (int i = 0; i < 20; i++)
         {
-            attack_flash_light.intensity = i * 0.5f;
+            // attack_flash_light.intensity = i * 0.5f;
             yield return new WaitForSeconds(0.02f);
         }
 
@@ -362,7 +376,7 @@ public class BossController : MonoBehaviour
 
         for (int i = 0; i < 20; i++)
         {
-            attack_flash_light.intensity = 10 - i * 0.5f;
+            // attack_flash_light.intensity = 10 - i * 0.5f;
             yield return new WaitForSeconds(0.02f);
         }
 
@@ -407,9 +421,9 @@ public class BossController : MonoBehaviour
         attack3Coroutine = null;
 
         boss_shield.SetActive(false);
-        attack_flash_light.intensity = 0;
+        // attack_flash_light.intensity = 0;
         GetComponent<SpriteRenderer>().enabled = false;
-
+        anim.ResetTrigger("Attack");
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0;
         rb.linearVelocity = Vector2.zero;
