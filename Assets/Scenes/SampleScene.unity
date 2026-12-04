@@ -4757,7 +4757,7 @@ Transform:
   m_GameObject: {fileID: 335392495}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 142.2, y: -2, z: 0}
+  m_LocalPosition: {x: -41.6, y: 22.7, z: 0}
   m_LocalScale: {x: 0.3, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4822,6 +4822,7 @@ MonoBehaviour:
   armorRunClip: {fileID: 7400000, guid: 8883bbae2231ad743bb97a754393d081, type: 2}
   helmetRunClip: {fileID: 7400000, guid: 9294cf38668a12b45b6bb5b3a7458735, type: 2}
   pauseMenu: {fileID: 1112531293}
+  bossHitParticleEffect: {fileID: 0}
 --- !u!114 &335392501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4834,9 +4835,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b65f8cda260a0245af40e535abc7e7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUps
-  hasBoots: 1
-  hasArmor: 1
-  hasHelmet: 1
+  hasBoots: 0
+  hasArmor: 0
+  hasHelmet: 0
   boots: {fileID: 1406056346}
   armor: {fileID: 1082230903}
   helmet: {fileID: 2113189055}
@@ -8637,6 +8638,8 @@ MonoBehaviour:
   winScreen: {fileID: 1168517626}
   attack1Sound: {fileID: 8300000, guid: 7bc5f9755a402b24eb0cac46eaeda83c, type: 3}
   attack2Sound: {fileID: 8300000, guid: 273ac3315123a0f439f15bbaaf45618a, type: 3}
+  bossHitParticleEffect: {fileID: 0}
+  bigBossHitParticleEffect: {fileID: 0}
 --- !u!114 &602386905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8943,7 +8946,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 0}
-  m_Intensity: 0.05
+  m_Intensity: 0
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000
@@ -27434,6 +27437,7 @@ GameObject:
   - component: {fileID: 2113189060}
   - component: {fileID: 2113189059}
   - component: {fileID: 2113189058}
+  - component: {fileID: 2113189061}
   m_Layer: 0
   m_Name: Helmet
   m_TagString: helmet
@@ -27530,7 +27534,7 @@ MonoBehaviour:
   m_ComponentVersion: 2
   m_LightType: 3
   m_BlendStyleIndex: 0
-  m_FalloffIntensity: 0
+  m_FalloffIntensity: 0.6
   m_Color: {r: 0.45704222, g: 0, b: 1, a: 1}
   m_Intensity: 3
   m_LightVolumeIntensity: 1
@@ -27640,6 +27644,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &2113189061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113189055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 382f5f4eff250a34c9f0f4da715503d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HelmetLight
+  base_intensity: 20
+  multiple_intensity: 8
+  frequency: 2
 --- !u!1 &2130217123
 GameObject:
   m_ObjectHideFlags: 0
