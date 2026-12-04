@@ -111,6 +111,7 @@ MonoBehaviour:
   fireballSpeed: 5
   deflect_clip: {fileID: 8300000, guid: a9b9f450f2eead440a4a815ab58c036f, type: 3}
   fireballLifetime: 5
+  explodePrefab: {fileID: 2069600055795243005, guid: fb3ed4cc514d6b8439184ecd34b4c656, type: 3}
 --- !u!50 &8616523834730861543
 Rigidbody2D:
   serializedVersion: 5

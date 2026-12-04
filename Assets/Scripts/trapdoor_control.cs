@@ -8,6 +8,8 @@ public class trapdoor_control : MonoBehaviour
 
     public PlayerController playerController;
 
+    public bool requireLight = false;
+
     private AudioSource audio_source;
     public AudioClip ground_break;
 
@@ -22,6 +24,9 @@ public class trapdoor_control : MonoBehaviour
     {
         if (isOnTrapdoor && (playerController.isGroundPounding))
         {
+            if (requireLight && !playerController.powerUps.hasHelmet)
+                return;
+
             Debug.Log("Trapdoor Deactivated");
             gameObject.SetActive(false);
             audio_source.PlayOneShot(ground_break);
