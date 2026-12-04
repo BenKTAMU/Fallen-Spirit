@@ -234,7 +234,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttack
   attackLight: {fileID: 0}
-  explosionPrefab: {fileID: 1283217674303725997, guid: 4c2b9acf7cd812947a96c51a5c65afb7, type: 3}
+  explosionPrefab: {fileID: 2082049557218053345, guid: b096c7d0711af284ca771b7b95f7c1f1, type: 3}
 --- !u!96 &1327960268157613652
 TrailRenderer:
   serializedVersion: 4

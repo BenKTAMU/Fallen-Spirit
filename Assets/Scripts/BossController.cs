@@ -70,6 +70,11 @@ public class BossController : MonoBehaviour
     public AudioClip attack1Sound;
     public AudioClip attack2Sound;
 
+    public GameObject bossHitParticleEffect;
+    public GameObject bigBossHitParticleEffect;
+
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -123,7 +128,7 @@ public class BossController : MonoBehaviour
         attack_phase++;
         if (attack_phase == 1) attack2Coroutine = StartCoroutine(DoAttack2(1f));
         if (attack_phase == 2) attack3Coroutine = StartCoroutine(DoAttack3());
-        if (attack_phase > 2) WinGame();
+        if (attack_phase > 2){ WinGame();}
     }
 
     public void ShieldHit()
@@ -413,7 +418,32 @@ public class BossController : MonoBehaviour
 
     void WinGame()
     {
+        
         StopAllCoroutines();
+        StartCoroutine(EndingExplosion());
+    }
+
+    IEnumerator EndingExplosion()
+    {
+        yield return new WaitForSeconds(0.3f);
+
+
+        for(int i = 0; i < 10; i++)
+        {
+
+            Vector3 next_pos = Camera.main.ViewportToWorldPoint(new Vector3(UnityEngine.Random.Range(0.1f, 0.9f), UnityEngine.Random.Range(0.1f, 0.9f)));
+            next_pos.z = transform.position.z;
+            Instantiate(bossHitParticleEffect, next_pos, Quaternion.identity);
+
+            yield return new WaitForSeconds(0.3f);
+        }
+
+        Vector3 center_pos_big = Camera.main.ViewportToWorldPoint(new Vector3(0.5f, 0.5f));
+        center_pos_big.z = transform.position.z;
+        Instantiate(bigBossHitParticleEffect, center_pos_big, Quaternion.identity);
+
+        yield return new WaitForSeconds(1.0f);
+
         boss_active = false;
         shield_active = false;
         boss_shield.SetActive(false);
@@ -422,6 +452,6 @@ public class BossController : MonoBehaviour
         winScreen.SetActive(true);
 
         Time.timeScale = 0f; // Pause the game
-
     }
+
 }
