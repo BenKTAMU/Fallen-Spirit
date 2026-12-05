@@ -97,6 +97,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd0b94725595d143b010cde10f73120, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  rate: 1
-  amplitude: 5
-  offset: 1.8
+  rate: 2
+  amplitude: 2
+  offset: 5

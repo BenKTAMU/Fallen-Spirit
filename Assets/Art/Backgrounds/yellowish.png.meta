@@ -103,12 +103,12 @@ TextureImporter:
       name: yellowish_0
       rect:
         serializedVersion: 2
-        x: 16
-        y: 3
-        width: 655
-        height: 397
+        x: 19
+        y: 7
+        width: 649
+        height: 389
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4ebf762dd0cda2c4eb4b5f9c50100058
     internalID: 0
     vertices: []
     indices: 
