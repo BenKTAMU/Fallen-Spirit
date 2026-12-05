@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5471072579939889524}
   - component: {fileID: 6075827914667487814}
   - component: {fileID: 6316310340505990239}
+  - component: {fileID: 8698272272991529506}
   m_Layer: 0
   m_Name: Fireball Launcher
   m_TagString: Untagged
@@ -258,6 +259,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.05, y: 1.02}
   m_EdgeRadius: 0
+--- !u!95 &8698272272991529506
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7379206856899153496}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1d22cfbe49f0e184dbead337d74cb6f9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8145433203828735060
 GameObject:
   m_ObjectHideFlags: 0

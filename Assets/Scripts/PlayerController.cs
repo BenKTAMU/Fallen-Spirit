@@ -221,7 +221,7 @@ public class PlayerController : MonoBehaviour
         {
             sr.flipX = false;
         }
-        else
+        else if (newXVelocity < 0)
         {
             sr.flipX = true;
         }
