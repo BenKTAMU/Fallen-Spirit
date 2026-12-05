@@ -80,12 +80,39 @@ public class PlayerController : MonoBehaviour
     public AnimationClip armorRunClip;
     public AnimationClip helmetRunClip;
 
+    public AnimationClip baseJumpClip;
+    public AnimationClip bootsJumpClip;
+    public AnimationClip armorJumpClip;
+    public AnimationClip helmetJumpClip;
+
+    public AnimationClip baseFallClip;
+    public AnimationClip bootsFallClip;
+    public AnimationClip armorFallClip;
+    public AnimationClip helmetFallClip;
+
+    public AnimationClip baseLandClip;
+    public AnimationClip bootsLandClip;
+    public AnimationClip armorLandClip;
+    public AnimationClip helmetLandClip;
+
+    public AnimationClip bootsGPClip;
+    public AnimationClip armorGPClip;
+    public AnimationClip helmetGPClip;
+
     private AnimatorOverrideController overrideController;
 
 
     public GameObject pauseMenu;
 
     public GameObject bossHitParticleEffect;
+
+    public AnimationClip baseIdle;
+    public AnimationClip bootsIdle;
+    public AnimationClip armorIdle;
+    public AnimationClip helmetIdle;
+
+    public GameObject shieldArmor;
+    public GameObject shieldHelmet;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -98,6 +125,7 @@ public class PlayerController : MonoBehaviour
         anim.runtimeAnimatorController = overrideController;
         sr = GetComponent<SpriteRenderer>();
         audio_source = GetComponent<AudioSource>();
+        UpdateRunAnimation();
     }
 
     public void Die()
@@ -219,7 +247,7 @@ public class PlayerController : MonoBehaviour
                 played_land_audio = true;
                 audio_source.PlayOneShot(isGroundPounding ? ground_pound : land_audio);
             }
-            anim.SetFloat("yVelocity", 0);
+            //anim.SetFloat("yVelocity", 0);
         }
         else anim.SetFloat("yVelocity", body.linearVelocityY);
 
@@ -390,13 +418,20 @@ public class PlayerController : MonoBehaviour
 
     IEnumerator CastShield()
     {
+
+
         gameObject.layer = playerShieldedLayer;
         forceField.SetActive(true);
         shield_audio_source.PlayOneShot(shield_up_audio);
 
         yield return new WaitForSeconds(shieldDuaration);
         gameObject.layer = playerLayer;
+
         forceField.SetActive(false);
+
+
+        
+        
     }
 
 
@@ -448,20 +483,47 @@ public class PlayerController : MonoBehaviour
     public void UpdateRunAnimation()
     {
         AnimationClip targetClip = baseRunClip;
+        AnimationClip targetJumpClip = baseJumpClip;
+        AnimationClip targetFallClip = baseFallClip;
+        AnimationClip targetLandClip = baseLandClip;
+        AnimationClip targetGPClip = bootsGPClip;
+        AnimationClip targetIdleClip = baseIdle;
+        
 
         if (powerUps.hasHelmet)
         {
             targetClip = helmetRunClip;
+            targetJumpClip = helmetJumpClip;
+            targetFallClip = helmetFallClip;
+            targetLandClip = helmetLandClip;
+            targetGPClip = helmetGPClip;
+            targetIdleClip = helmetIdle;
         }
         else if (powerUps.hasArmor)
         {
             targetClip = armorRunClip;
+            targetJumpClip = armorJumpClip;
+            targetFallClip = armorFallClip;
+            targetLandClip = armorLandClip;
+            targetGPClip = armorGPClip;
+            targetIdleClip = armorIdle;
         }
         else if (powerUps.hasBoots)
         {
             targetClip = bootsRunClip;
+            targetJumpClip = bootsJumpClip;
+            targetFallClip = bootsFallClip;
+            targetLandClip = bootsLandClip;
+            targetGPClip = bootsGPClip;
+            targetIdleClip = bootsIdle;
+
         }
 
         overrideController[baseRunClip] = targetClip;
+        overrideController[baseJumpClip] = targetJumpClip;
+        overrideController[baseFallClip] = targetFallClip;
+        overrideController[baseLandClip] = targetLandClip;
+        overrideController[bootsGPClip] = targetGPClip;
+        overrideController[baseIdle] = targetIdleClip;
     }
 }
