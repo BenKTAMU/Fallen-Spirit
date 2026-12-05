@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 052ae80a10b8aa14182086d1361b4a11
+guid: f3240cd3e296fb84695cfd24d152753b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1122472110399097085
-    second: Shield gloves_0
+      213: 5481378042097506430
+    second: Ending Anim - 6_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shield gloves_0
+      name: Ending Anim - 6_0
       rect:
         serializedVersion: 2
-        x: 671
-        y: 263
-        width: 638
-        height: 1322
+        x: 0
+        y: 0
+        width: 2100
+        height: 2100
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 307f06d009d2c60f0800000000000000
-      internalID: -1122472110399097085
+      spriteID: e7819d6a944c11c40800000000000000
+      internalID: 5481378042097506430
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shield gloves_0: -1122472110399097085
+      Ending Anim - 6_0: 5481378042097506430
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

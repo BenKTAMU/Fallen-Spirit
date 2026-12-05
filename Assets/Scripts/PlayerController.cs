@@ -114,6 +114,9 @@ public class PlayerController : MonoBehaviour
     public GameObject shieldArmor;
     public GameObject shieldHelmet;
 
+    public AnimationClip shieldGloveClip;
+    public AnimationClip shieldHelmetClip;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -419,7 +422,7 @@ public class PlayerController : MonoBehaviour
     IEnumerator CastShield()
     {
 
-
+        anim.SetBool("IsShielding", true);
         gameObject.layer = playerShieldedLayer;
         forceField.SetActive(true);
         shield_audio_source.PlayOneShot(shield_up_audio);
@@ -428,6 +431,7 @@ public class PlayerController : MonoBehaviour
         gameObject.layer = playerLayer;
 
         forceField.SetActive(false);
+        anim.SetBool("IsShielding", false);
 
 
         
@@ -488,6 +492,7 @@ public class PlayerController : MonoBehaviour
         AnimationClip targetLandClip = baseLandClip;
         AnimationClip targetGPClip = bootsGPClip;
         AnimationClip targetIdleClip = baseIdle;
+        AnimationClip targetShieldClip = shieldGloveClip;
         
 
         if (powerUps.hasHelmet)
@@ -498,6 +503,7 @@ public class PlayerController : MonoBehaviour
             targetLandClip = helmetLandClip;
             targetGPClip = helmetGPClip;
             targetIdleClip = helmetIdle;
+            targetShieldClip = shieldHelmetClip;
         }
         else if (powerUps.hasArmor)
         {
@@ -525,5 +531,6 @@ public class PlayerController : MonoBehaviour
         overrideController[baseLandClip] = targetLandClip;
         overrideController[bootsGPClip] = targetGPClip;
         overrideController[baseIdle] = targetIdleClip;
+        overrideController[shieldGloveClip] = targetShieldClip;
     }
 }
