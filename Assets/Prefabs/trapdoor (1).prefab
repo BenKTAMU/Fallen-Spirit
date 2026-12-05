@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 6943975911263672702}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 35.231, y: 1.5404, z: 0}
-  m_LocalScale: {x: 2.796539, y: 1.142559, z: 1}
+  m_LocalPosition: {x: 35.2007, y: 1.6741, z: 0}
+  m_LocalScale: {x: 3.3, y: 4.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 765156946687646068, guid: 0a77647521aa4af41a85a4de07f90c06, type: 3}
   m_Color: {r: 0.46226418, g: 0.31385636, b: 0.07631719, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,7 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   player: {fileID: 0}
   playerController: {fileID: 0}
-  audio_source: {fileID: 0}
+  requireLight: 0
   ground_break: {fileID: 0}
 --- !u!61 &1682717952386445763
 BoxCollider2D:
@@ -147,7 +147,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.91, y: 0.23}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
