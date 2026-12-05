@@ -8,7 +8,7 @@ using System;
 public class tutorial_controller : MonoBehaviour
 {
 
-    public enum TutorialType {GroundPound, Shield}
+    public enum TutorialType { GroundPound, Shield }
     private TextMeshPro[] components;
 
     public bool HideTutorial = false;
@@ -20,7 +20,7 @@ public class tutorial_controller : MonoBehaviour
 
     public PlayerController playerController;
 
-    [TextArea] public string groundPoundMessage = "You got the Iron Boots (c)! Jump and press s to ground pound.";
+    [TextArea] public string groundPoundMessage = "You got the Iron Boots! Jump and press s to ground pound.";
     [TextArea] public string shieldMessage = "You recovered your magic armor set! Left click to cast a shield and deflect incoming threats.";
 
     public bool waitingForGroundPound = true;
@@ -40,7 +40,7 @@ public class tutorial_controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
 
@@ -51,7 +51,7 @@ public class tutorial_controller : MonoBehaviour
         // HideTutorial = true;
         // StartCoroutine(RunTutorial());
 
-        if(type == TutorialType.GroundPound)
+        if (type == TutorialType.GroundPound)
         {
             if (shownGroundPound)
             {
@@ -59,7 +59,7 @@ public class tutorial_controller : MonoBehaviour
             }
             shownGroundPound = true;
         }
-        else if(type == TutorialType.Shield)
+        else if (type == TutorialType.Shield)
         {
             if (shownShield)
             {
@@ -92,13 +92,13 @@ public class tutorial_controller : MonoBehaviour
 
 
 
-        if(type == TutorialType.GroundPound)
+        if (type == TutorialType.GroundPound)
         {
             yield return new WaitUntil(() => playerController.isGroundPounding);
             yield return new WaitUntil(() => !playerController.isGroundPounding);
             playerController.canMoveHorizontally = true;
         }
-        else if(type == TutorialType.Shield)
+        else if (type == TutorialType.Shield)
         {
             bool fireballBlocked = false;
             tutorialFireballLauncher.fireRate = 2.0f;
@@ -136,7 +136,7 @@ public class tutorial_controller : MonoBehaviour
     // public void OnTriggerEnter2D(Collider2D collision)
     // {
     //     if (HideTutorial) return;
-        
+
     //     if (collision.gameObject.name == "Player")
     //     {
     //         camera_tracking.ZoomOntoPlayer();

@@ -138,7 +138,7 @@ public class PlayerController : MonoBehaviour
         player_follower.follow_boss = false;
         transform.position = respawnPoint.transform.position;
 
-        if(boss.boss_active == true)
+        if (boss.boss_active == true)
         {
             bossLives = 3;
             boss.ResetBoss();
@@ -182,7 +182,7 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                if(walking_audio_source.isPlaying)
+                if (walking_audio_source.isPlaying)
                 {
                     walking_audio_source.Stop();
                 }
@@ -312,11 +312,11 @@ public class PlayerController : MonoBehaviour
 
         if (collision.gameObject.tag == "Attack" && !forceField.activeSelf)
         {
-            if(boss.boss_active == true)
+            if (boss.boss_active == true)
             {
                 bossLives--;
                 UpdateBossCanvas();
-                if(bossLives <= 0)
+                if (bossLives <= 0)
                 {
                     Die();
                 }
@@ -362,10 +362,10 @@ public class PlayerController : MonoBehaviour
                 // }
 
             }
-            else
-            {
-                Die();
-            }
+        }
+        else if (collision.gameObject.tag == "enemy")
+        {
+            body.linearVelocity = new Vector2(body.linearVelocity.x + (jumpForce * -4f), jumpForce * 3f);
         }
     }
 
@@ -434,8 +434,8 @@ public class PlayerController : MonoBehaviour
         anim.SetBool("IsShielding", false);
 
 
-        
-        
+
+
     }
 
 
@@ -458,25 +458,25 @@ public class PlayerController : MonoBehaviour
 
     public void UpdateBossCanvas()
     {
-        if(bossLives == 3)
+        if (bossLives == 3)
         {
             bossCanvasHelmet1.SetActive(true);
             bossCanvasHelmet2.SetActive(true);
             bossCanvasHelmet3.SetActive(true);
         }
-        else if(bossLives == 2)
+        else if (bossLives == 2)
         {
             bossCanvasHelmet1.SetActive(true);
             bossCanvasHelmet2.SetActive(true);
             bossCanvasHelmet3.SetActive(false);
         }
-        else if(bossLives == 1)
+        else if (bossLives == 1)
         {
             bossCanvasHelmet1.SetActive(true);
             bossCanvasHelmet2.SetActive(false);
             bossCanvasHelmet3.SetActive(false);
         }
-        else if(bossLives <= 0)
+        else if (bossLives <= 0)
         {
             bossCanvasHelmet1.SetActive(false);
             bossCanvasHelmet2.SetActive(false);
@@ -493,7 +493,7 @@ public class PlayerController : MonoBehaviour
         AnimationClip targetGPClip = bootsGPClip;
         AnimationClip targetIdleClip = baseIdle;
         AnimationClip targetShieldClip = shieldGloveClip;
-        
+
 
         if (powerUps.hasHelmet)
         {
