@@ -11,7 +11,7 @@ AnimatorStateMachine:
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 6001381198766279016}
-    m_Position: {x: 260, y: 140, z: 0}
+    m_Position: {x: 290, y: 170, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1805029175943772751}
     m_Position: {x: 230, y: 410, z: 0}
@@ -20,7 +20,7 @@ AnimatorStateMachine:
     m_Position: {x: 550, y: -10, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1216795432200109865}
-    m_Position: {x: 700, y: 260, z: 0}
+    m_Position: {x: 770, y: 210, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 6932266561349370809}
     m_Position: {x: 520, y: 330, z: 0}
@@ -60,7 +60,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 1b20f96414919234c8e3c21870459a9f, type: 2}
+  m_Motion: {fileID: 7400000, guid: ae3b9ad1e8d98a64684352aacbd25ee7, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -190,7 +190,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: cceb5750f0161b84092759e773c07d49, type: 2}
+  m_Motion: {fileID: 7400000, guid: bbf0048b1c726ac488b79911cbc92da3, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -219,7 +219,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: d6ca9657653960e488fec1aff99dae92, type: 2}
+  m_Motion: {fileID: 7400000, guid: 1903ca969e0cebd43a1674fcf9ac0ab1, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -500,7 +500,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 5e825c3c3b04ec14aba305012df1a324, type: 2}
+  m_Motion: {fileID: 7400000, guid: 6634a690eaffda44d9d008dfb122ca66, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -514,7 +514,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Grounded
-  m_Speed: 2
+  m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 6121291876177818700}
@@ -528,7 +528,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 436dba3e81901b34e81b510997bd0c48, type: 2}
+  m_Motion: {fileID: 7400000, guid: 46b2fc7241c0dd047b107a69e5060745, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
