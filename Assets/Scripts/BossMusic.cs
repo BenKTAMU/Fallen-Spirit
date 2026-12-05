@@ -38,7 +38,9 @@ public class BossMusic : MonoBehaviour
     IEnumerator FadeInBossMusicAsync()
     {
         yield return new WaitForSeconds(1.0f);
-        player.PlayOneShot(boss_clip);
+        player.clip = boss_clip;
+        player.loop = true;
+        player.Play();
         for (int i = 0; i <= 20; i++)
         {
             player.volume = i * 0.05f;

@@ -69,6 +69,14 @@ public class BossController : MonoBehaviour
 
     public AudioClip attack1Sound;
     public AudioClip attack2Sound;
+    public AudioClip bossGroundPoundedSound;
+    public AudioClip bossHitSound;
+
+    public AudioClip fireworkSound;
+
+    public AudioClip endSound;
+
+    public AudioSource bossMusicSource;
 
     public GameObject bossHitParticleEffect;
     public GameObject bigBossHitParticleEffect;
@@ -128,6 +136,8 @@ public class BossController : MonoBehaviour
     public void Hit()
     {
         has_been_hit = true;
+        audioSource.PlayOneShot(bossHitSound);
+        audioSource.PlayOneShot(bossGroundPoundedSound);
         StartCoroutine(ActivateShield());
         attack_phase++;
         if (attack_phase == 1) attack2Coroutine = StartCoroutine(DoAttack2(1f));
@@ -141,6 +151,7 @@ public class BossController : MonoBehaviour
         anim.SetTrigger("Hit");
         shield_active = false;
         anim.ResetTrigger("Ready");
+        audioSource.PlayOneShot(attack1Sound);
         StartCoroutine(DeactivateShield());
         if(attack_phase == 0)
         {
@@ -448,6 +459,7 @@ public class BossController : MonoBehaviour
             Vector3 next_pos = Camera.main.ViewportToWorldPoint(new Vector3(UnityEngine.Random.Range(0.1f, 0.9f), UnityEngine.Random.Range(0.1f, 0.9f)));
             next_pos.z = transform.position.z;
             Instantiate(bossHitParticleEffect, next_pos, Quaternion.identity);
+            audioSource.PlayOneShot(fireworkSound);
 
             yield return new WaitForSeconds(0.3f);
         }
@@ -464,7 +476,9 @@ public class BossController : MonoBehaviour
         bossCanvas.SetActive(false);
 
         winScreen.SetActive(true);
-
+        bossMusicSource.Stop();
+        audioSource.PlayOneShot(endSound);
+        
         Time.timeScale = 0f; // Pause the game
     }
 
